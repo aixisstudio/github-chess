@@ -1,40 +1,47 @@
-# GitHub Chess
-
 **English** | [Francais](README.fr.md) | [Espanol](README.es.md) | [Chinese](README.zh-CN.md) | [Japanese](README.ja.md) | [Russian](README.ru.md)
 
-A community chess game played entirely through GitHub pull requests. Anyone can play. No accounts to create, no app to install - if you have a GitHub account, you are already a player.
+# GitHub Chess
 
-## Current game
+Play chess against a bot, in public, using nothing but **GitHub Issues**. Everyone plays the same game together: the community moves as White, a bot answers as Black.
 
-The live board is in **[CURRENTGAME.md](CURRENTGAME.md)** - go look at whose turn it is.
+## Play in 20 seconds
 
-## How to play
+1. Open a **[new issue](../../issues/new)**.
+2. Make the **title** your move:
+   - Standard notation: `Nf3`, `e4`, `O-O`, `Qxd5`
+   - Or coordinates: `e2e4`, `g1f3`, `e7e8q` (promotion)
+3. Submit. A workflow validates the move, applies it, makes the bot's reply, comments the result and closes the issue.
 
-1. Open [CURRENTGAME.md](CURRENTGAME.md) and check whose turn it is (white or black).
-2. Decide your move. Moves use standard algebraic notation: `e2e4`, `g1f3`, `e7e8q` for promotion.
-3. **Fork this repository**, edit `CURRENTGAME.md`:
-   - update the board with your move
-   - append your move to the move list at the bottom with your username
-   - flip the turn marker
-4. Also append the move to [MOVEHISTORY.md](MOVEHISTORY.md).
-5. Open a pull request titled `move: e2e4` (your move in the title).
-6. A maintainer verifies the move is legal and merges. First legal move wins if two players race.
+Special titles:
 
-## Rules
+| Title | Effect |
+|-------|--------|
+| `new` | start a new game |
+| `resign` | resign the current game |
 
-- One move per player per turn - you cannot move twice in a row.
-- Illegal moves (pieces that cannot move that way, leaving your king in check) are rejected. Cheating by editing the move history is a permanent ban from the board of honor.
-- If you are new to algebraic notation: pieces are K Q R B N, squares are files a-h and ranks 1-8, `x` means capture, `O-O` is kingside castling, `O-O-O` queenside.
-- Pawn promotion: append the piece letter, e.g. `a7a8q`.
+Illegal moves get a comment explaining the accepted formats. Nothing breaks.
 
-## Why this exists
+## Where to look
 
-Because a pull request is a surprisingly good model of a chess move: proposed publicly, reviewed for legality, then merged into history. Chess has been played by mail for centuries - this is the same game, version-controlled.
+| File | What it holds |
+|------|---------------|
+| [`game/board.md`](game/board.md) | the current board, rendered with unicode pieces, and whose turn it is |
+| [`game/moves.csv`](game/moves.csv) | every move: player, move, date |
+| [`game/players.md`](game/players.md) | leaderboard of who has played the most moves |
+| `game/state.fen` | the machine-readable position |
 
-## Hall of fame
+## How the bot plays
 
-Every merged mover is immortalized in [MOVEHISTORY.md](MOVEHISTORY.md) next to their move. Brilliancies (great moves) may get a star annotation from maintainers.
+Simple and beatable: it plays a checkmate when one is available, otherwise usually takes the most valuable capture, otherwise a random legal move. Beat it, then try the next game.
 
-## Running your own
+## How it works
 
-Fork this repo and you have a complete working game frame: reset `CURRENTGAME.md` to the initial position, empty `MOVEHISTORY.md`, and invite your community. No server, no database - git is the entire backend.
+A GitHub Actions workflow runs on every new issue, executes `.github/chess_bot.py` (built on the `python-chess` library), commits the updated `game/` files, and closes the issue. No server, no database: git is the entire backend.
+
+## Run your own
+
+Fork this repo and you have a complete working community chess game. Enable Actions in your fork, open an issue titled `new`, and invite people.
+
+## Related from aiXis Studio
+
+[github-chess](https://github.com/aixisstudio/github-chess) | [first-pull-request](https://github.com/aixisstudio/first-pull-request) | [open-source-guide](https://github.com/aixisstudio/open-source-guide) | **[Wiretap](https://github.com/aixisstudio/Wiretap)**
