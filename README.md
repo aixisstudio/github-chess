@@ -1,84 +1,40 @@
-# Github Chess
+# GitHub Chess
 
-**English** | [Français](README.fr.md) | [Español](README.es.md) | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
+**English** | [Francais](README.fr.md) | [Espanol](README.es.md) | [Chinese](README.zh-CN.md) | [Japanese](README.ja.md) | [Russian](README.ru.md)
 
-Community chess played through GitHub Issues — make your move!
+A community chess game played entirely through GitHub pull requests. Anyone can play. No accounts to create, no app to install - if you have a GitHub account, you are already a player.
 
-## ♟️ Community chess, powered by GitHub Issues
+## Current game
 
-The board lives in this README. Anyone can play — moves are submitted as Issues.
+The live board is in **[CURRENTGAME.md](CURRENTGAME.md)** - go look at whose turn it is.
 
-## 🎮 How to play
+## How to play
 
-1. Check the current board below (updated by the bot after each move)
-2. Open an [Issue](../../issues/new) titled with your move in algebraic notation — e.g. `chess: e2e4`
-3. A bot validates the move, plays it on the board, and closes the issue
-4. First come, first served — one move per person until someone else plays!
+1. Open [CURRENTGAME.md](CURRENTGAME.md) and check whose turn it is (white or black).
+2. Decide your move. Moves use standard algebraic notation: `e2e4`, `g1f3`, `e7e8q` for promotion.
+3. **Fork this repository**, edit `CURRENTGAME.md`:
+   - update the board with your move
+   - append your move to the move list at the bottom with your username
+   - flip the turn marker
+4. Also append the move to [MOVEHISTORY.md](MOVEHISTORY.md).
+5. Open a pull request titled `move: e2e4` (your move in the title).
+6. A maintainer verifies the move is legal and merges. First legal move wins if two players race.
 
-## 📋 Current position
+## Rules
 
-```
-    a   b   c   d   e   f   g   h
-  ┌───┬───┬───┬───┬───┬───┬───┬───┐
-8 │ ♜ │ ♞ │ ♝ │ ♛ │ ♚ │ ♝ │ ♞ │ ♜ │ 8
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-7 │ ♟ │ ♟ │ ♟ │ ♟ │ ♟ │ ♟ │ ♟ │ ♟ │ 7
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-6 │   │   │   │   │   │   │   │   │ 6
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-5 │   │   │   │   │   │   │   │   │ 5
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-4 │   │   │   │   │   │   │   │   │ 4
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-3 │   │   │   │   │   │   │   │   │ 3
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-2 │ ♙ │ ♙ │ ♙ │ ♙ │ ♙ │ ♙ │ ♙ │ ♙ │ 2
-  ├───┼───┼───┼───┼───┼───┼───┼───┤
-1 │ ♖ │ ♘ │ ♗ │ ♕ │ ♔ │ ♗ │ ♘ │ ♖ │ 1
-  └───┴───┴───┴───┴───┴───┴───┴───┘
-    a   b   c   d   e   f   g   h
-```
+- One move per player per turn - you cannot move twice in a row.
+- Illegal moves (pieces that cannot move that way, leaving your king in check) are rejected. Cheating by editing the move history is a permanent ban from the board of honor.
+- If you are new to algebraic notation: pieces are K Q R B N, squares are files a-h and ranks 1-8, `x` means capture, `O-O` is kingside castling, `O-O-O` queenside.
+- Pawn promotion: append the piece letter, e.g. `a7a8q`.
 
-**White to move.** Move count: 0
+## Why this exists
 
-## 🏅 Hall of fame
+Because a pull request is a surprisingly good model of a chess move: proposed publicly, reviewed for legality, then merged into history. Chess has been played by mail for centuries - this is the same game, version-controlled.
 
-| Player | Moves |
-|---|---|
-| *nobody yet — be the first!* | — |
+## Hall of fame
 
-_Inspired by the legendary timburgan/timburgan community chess experiment._
+Every merged mover is immortalized in [MOVEHISTORY.md](MOVEHISTORY.md) next to their move. Brilliancies (great moves) may get a star annotation from maintainers.
 
-## 🧠 How the game engine works
+## Running your own
 
-1. You open an issue with a move in algebraic notation (`e2e4`, `Nf3`, `O-O`)
-2. The Action validates the move with python-chess
-3. Board state lives in `game/state.fen` — the README renders it
-4. Bot replies instantly with a Stockfish-lite move (or random if unset)
-5. Leaderboard updates — every player appears in `game/players.md`
-
-## ♟️ Move notation reference
-
-| You type | Meaning |
-|---|---|
-| `e2e4` | Pawn from e2 to e4 |
-| `g1f3` | Knight g1→f3 |
-| `e1g1` | Castle kingside (O-O) |
-| `d7d8q` | Pawn promotes to queen |
-| `resign` | Forfeit |
-
-## 🏆 Why this works
-
-Timburgan's version hit 56,000 commits because each move is a *real* commit by a real person — the repo stays perpetually active in feeds. Every player becomes a contributor.
-
----
-Maintained by [aixisstudio](https://github.com/aixisstudio) — author of [Wiretap](https://github.com/aixisstudio/Wiretap), the open-source application firewall.
-
-## License
-
-MIT
-
-## ♟️ Current game
-
-See [game/board.md](game/board.md) — make your move: open an issue titled `e2e4` (or `new` to restart).
-
+Fork this repo and you have a complete working game frame: reset `CURRENTGAME.md` to the initial position, empty `MOVEHISTORY.md`, and invite your community. No server, no database - git is the entire backend.
